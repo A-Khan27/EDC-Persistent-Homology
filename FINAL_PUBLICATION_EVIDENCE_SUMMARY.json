@@ -1,0 +1,16 @@
+{
+  "verified_new_jobs": 360,
+  "vessel_session11_reported_jobs": 60,
+  "total_planned_completed_across_studies": 420,
+  "vessel_raw_recomputed_in_this_run": false,
+  "verified_complete_studies": 2,
+  "verified_ensemble_comparisons": 48,
+  "historical_reports_preserved": 49,
+  "historical_source_excerpts": 70,
+  "legacy_exact_generating_code_verified": false,
+  "historical_single_eye_A_B_identity_verified": false,
+  "historical_methods_finalized": false,
+  "heldout_test_predictions_generated": false,
+  "training_performed": false,
+  "note": "Nested and strict fixed-epoch results rechecked from raw aligned OOF; vessel/PAPILA reference numbers are reported, not independently recalculated here. No equivalence claim. Historical source excerpts require human verification. Distinct cohorts must not be pooled. This is a private consolidation bundle, not a public data release."
+}

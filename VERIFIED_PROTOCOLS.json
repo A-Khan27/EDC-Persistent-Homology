@@ -1,0 +1,86 @@
+[
+  {
+    "study": "nested_fp32",
+    "config": {
+      "protocol": "nested group holdout epoch selection, full outer train refit, outer evaluation once",
+      "source_manifest_sha256": "98c9e7e11ab5ccba96a37db3668af0689a96f5150abb69d5170a79da9f6b9526",
+      "feature_sha256": "82d5a3258fb0a7a6fc4cb98dd97e9ff909c6957ee5bd69b2a8c2343eba4fb146",
+      "worker_sha256": "96959b3df47e803b5b6cdff355918716ea1b0560e61b0dc0c8eb5d4a09a5cc03",
+      "manifest_sha256": "98c9e7e11ab5ccba96a37db3668af0689a96f5150abb69d5170a79da9f6b9526",
+      "arms": [
+        "cnn_only",
+        "green_dual_ph",
+        "ph_shuffled_both",
+        "cnn_capacity"
+      ],
+      "backbones": [
+        "effb3",
+        "effv2s",
+        "convnext_t"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "max_inner_epochs": 5,
+      "batch": 16,
+      "inner_split": "4-way SGKF, first split, random_state=4200+fold",
+      "criterion": "minimum inner NLL, earliest tie",
+      "augmentation": "none",
+      "precision": "FP32 train and evaluation; no autocast; gradient norm clipping 5.0; TF32 disabled",
+      "bootstrap": "effective group; 3-seed probability ensemble; conditional on trained models",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "keep_weights": false,
+      "heldout_test_used": false
+    }
+  },
+  {
+    "study": "strict_fixed_epoch",
+    "config": {
+      "analysis": "exploratory strict-group image-level fixed-epoch study",
+      "group_threshold": 10,
+      "duplicate_rule": {
+        "dhash_screen": 10,
+        "rgb_rmse_max": 0.05,
+        "green_ncc_min": 0.995,
+        "gradient_ncc_min": 0.98,
+        "comparison_roi": "64x64 RGB Lanczos; centered circular mask radius 26 pixels; normalized centered green and green spatial gradient vectors",
+        "exact_decoded_pixel_hash": "SHA256 RGB dimensions and decoded RGB bytes",
+        "interpretation": "High-specificity candidate rule, not verified duplicate identity. May miss spatially transformed or illumination-shifted duplicates. Thresholds selected as a revised sensitivity procedure after the dHash-only graph failure, before this training; not independently optimized or externally validated."
+      },
+      "split": "StratifiedGroupKFold 5, random_state=42; original DHASH8 groups, exact MD5, exact decoded RGB pixel hashes, verified patient links, and dHash<=10 candidates meeting all spatial similarity criteria; exclude development components touching held-out test",
+      "source_manifest_sha256": "66e1c965869ba9ee7a14bd59ad36301cf500e96912e216b6aec8c94c8f09b623",
+      "training_manifest_sha256": "98c9e7e11ab5ccba96a37db3668af0689a96f5150abb69d5170a79da9f6b9526",
+      "feature_sha256": "82d5a3258fb0a7a6fc4cb98dd97e9ff909c6957ee5bd69b2a8c2343eba4fb146",
+      "worker_sha256": "c3941a8e0fa43500e088c25294274aaa5112ee3c8034ea16b766ad874f07d877",
+      "feature_definition": "Green 48x48 bilinear, cubical sublevel of green and 1-green; finite H0,H1 bars, lifetime-weighted 16x16 birth-lifetime histograms (four blocks); no max normalization; train-fold z-score",
+      "arms": [
+        "cnn_only",
+        "green_dual_ph",
+        "ph_shuffled_both",
+        "cnn_capacity"
+      ],
+      "backbones": [
+        "effb3",
+        "effv2s",
+        "convnext_t"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "epochs": 5,
+      "batch": 16,
+      "image_size": 224,
+      "augmentation": "none; same fixed source image for CNN and PH",
+      "shuffle": "independent label-blind derangement within train and validation partition of each fold, fixed for all epochs; no exchange between partitions",
+      "capacity": "same auxiliary layer shape; repeated 256-d CNN embedding, nominal parameter count only",
+      "test_predicted": false,
+      "equivalence_claim": false,
+      "bootstrap": "paired effective-group bootstrap on complete seed-averaged OOF probability ensembles, conditional not seed uncertainty"
+    }
+  }
+]

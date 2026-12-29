@@ -1,0 +1,4 @@
+arm,n,healthy,accuracy_pct,sensitivity_pct,evidence_status
+all_healthy,420,333,79.28571428571429,0.0,arithmetic from reported cohort
+historical_CNN,420,333,75.48,58.62,reported_not_recomputed
+historical_PH,420,333,80.71,51.72,reported_not_recomputed

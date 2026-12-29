@@ -1,0 +1,9 @@
+baseline,alternative,metric,delta_pp,ci95_low_pp,ci95_high_pp,evidence_status
+cnn_only,vessel_ph,accuracy,-0.192837,-0.742579,0.331677,reported_session11_not_recomputed_current_run
+cnn_only,vessel_ph,macro_f1,-0.208874,-0.771742,0.328984,reported_session11_not_recomputed_current_run
+vessel_nonph,vessel_ph,accuracy,-0.247934,-0.68834,0.194124,reported_session11_not_recomputed_current_run
+vessel_nonph,vessel_ph,macro_f1,-0.264224,-0.719391,0.194687,reported_session11_not_recomputed_current_run
+cnn_capacity,vessel_ph,accuracy,-0.192837,-0.688909,0.277471,reported_session11_not_recomputed_current_run
+cnn_capacity,vessel_ph,macro_f1,-0.207235,-0.712477,0.275691,reported_session11_not_recomputed_current_run
+cnn_only,cnn_capacity,accuracy,0.0,-0.523135,0.5484,reported_session11_not_recomputed_current_run
+cnn_only,cnn_capacity,macro_f1,-0.001639,-0.531563,0.554413,reported_session11_not_recomputed_current_run
